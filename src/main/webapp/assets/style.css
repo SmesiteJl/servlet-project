@@ -1,0 +1,67 @@
+/* Статический CSS в webapp показан в видео (37:44).
+   https://www.youtube.com/watch?v=IStRiOTzFjc&t=2264s */
+body {
+    margin: 0 auto;
+    padding: 0 1rem 2rem;
+    max-width: 48rem;
+    font-family: sans-serif;
+    line-height: 1.5;
+}
+
+header {
+    padding: 1rem 0;
+    border-bottom: 1px solid #bbb;
+}
+
+nav a {
+    margin-right: 1rem;
+}
+
+nav form {
+    display: inline;
+}
+
+fieldset {
+    margin: 0 0 0.75rem;
+}
+
+.products label {
+    display: inline-block;
+    margin: 0.25rem 0.75rem 0.25rem 0;
+}
+
+input, select, textarea, button {
+    font: inherit;
+}
+
+input:not([type=checkbox]):not([type=hidden]), select, textarea {
+    display: block;
+    width: 100%;
+    max-width: 36rem;
+    box-sizing: border-box;
+}
+
+#fridge-form button {
+    margin-right: 0.75rem;
+}
+
+.error {
+    color: #a00000;
+}
+
+.muted {
+    color: #555;
+}
+
+.instructions {
+    white-space: pre-wrap;
+}
+
+.managed-recipe {
+    border-top: 1px solid #bbb;
+    padding: 0.5rem 0 1rem;
+}
+
+#recipe-list li {
+    margin: 0.35rem 0;
+}

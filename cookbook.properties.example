@@ -1,0 +1,4 @@
+# Пример конфигурации подключения. Скопируйте его в отдельный файл и укажите свои значения.
+db.url=jdbc:postgresql://localhost:5432/cookbook
+db.user=cookbook
+db.password=

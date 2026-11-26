@@ -1,0 +1,53 @@
+package com.smesitejl.cookbook.repository;
+
+import com.smesitejl.cookbook.model.User;
+import java.io.IOException;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+
+// DAO и PreparedStatement из демонстрации: https://www.youtube.com/watch?v=IStRiOTzFjc&t=8776s (2:26:16).
+public class JdbcUserRepository implements UserRepository {
+    private final Database database;
+    private final String register;
+    private final String login;
+
+    public JdbcUserRepository(Database database) throws IOException {
+        this.database = database;
+        register = Database.sql("register");
+        login = Database.sql("login");
+    }
+
+    @Override
+    public boolean create(String email, String password) throws SQLException {
+        try (Connection connection = database.open();
+             PreparedStatement statement = connection.prepareStatement(register)) {
+            statement.setString(1, email);
+            statement.setString(2, password);
+            // Один запрос одновременно проверяет уникальность и регистрирует пользователя.
+            return statement.executeUpdate() == 1;
+        } catch (SQLException e) {
+            // PostgreSQL сообщает нарушение UNIQUE, в том числе при одновременной регистрации.
+            if ("23505".equals(e.getSQLState())) {
+                return false;
+            }
+            throw e;
+        }
+    }
+
+    @Override
+    public User findByCredentials(String email, String password) throws SQLException {
+        try (Connection connection = database.open();
+             PreparedStatement statement = connection.prepareStatement(login)) {
+            statement.setString(1, email);
+            statement.setString(2, password);
+            try (ResultSet rows = statement.executeQuery()) {
+                if (rows.next()) {
+                    return new User(rows.getInt("id"), rows.getString("email"), rows.getString("role"));
+                }
+                return null;
+            }
+        }
+    }
+}

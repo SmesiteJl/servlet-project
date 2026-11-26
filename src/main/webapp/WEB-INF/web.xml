@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Маршруты регистрируем явно, как в ДЗ №3:
+     https://github.com/DeM0NChiCk/Java_505_26-27/blob/58da867f7cbd6920e8a040216b7965efb5d5813c/homework3/README.md#L5-L38
+     Фильтр и listener остаются аннотированными, как в записи (1:31:11 и 3:18:41). -->
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee" version="6.0">
+    <display-name>Книга рецептов</display-name>
+    <servlet>
+        <servlet-name>catalog</servlet-name>
+        <servlet-class>com.smesitejl.cookbook.web.CatalogServlet</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>auth</servlet-name>
+        <servlet-class>com.smesitejl.cookbook.web.AuthServlet</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>recipe-form</servlet-name>
+        <servlet-class>com.smesitejl.cookbook.web.RecipeFormServlet</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>recipe-management</servlet-name>
+        <servlet-class>com.smesitejl.cookbook.web.RecipeManagementServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>catalog</servlet-name>
+        <url-pattern></url-pattern>
+        <url-pattern>/recipes</url-pattern>
+        <url-pattern>/recipe</url-pattern>
+        <url-pattern>/fridge</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>auth</servlet-name>
+        <url-pattern>/login</url-pattern>
+        <url-pattern>/register</url-pattern>
+        <url-pattern>/logout</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>recipe-form</servlet-name>
+        <url-pattern>/recipe/new</url-pattern>
+        <url-pattern>/admin/recipe</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>recipe-management</servlet-name>
+        <url-pattern>/my-recipes</url-pattern>
+        <url-pattern>/admin/recipes</url-pattern>
+    </servlet-mapping>
+    <!-- Общая кодировка нужна до чтения параметров русскоязычных форм (видео, 13:19).
+         https://www.youtube.com/watch?v=IStRiOTzFjc&t=799s -->
+    <request-character-encoding>UTF-8</request-character-encoding>
+    <response-character-encoding>UTF-8</response-character-encoding>
+</web-app>
