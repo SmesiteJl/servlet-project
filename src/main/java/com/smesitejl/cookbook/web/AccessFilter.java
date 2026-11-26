@@ -16,6 +16,11 @@ import java.io.IOException;
 // https://www.youtube.com/watch?v=IStRiOTzFjc&t=11921s (3:18:41).
 @WebFilter(urlPatterns = {"/admin/*", "/recipe/new", "/my-recipes", "/login", "/register", "/logout"})
 public class AccessFilter implements Filter {
+    /**
+     * Читает существующую сессию и рассматривает сегмент маршрута без имени приложения.
+     * Гостя с защищённой страницы отправляет на вход, вошедшего с /login или /register — в каталог. Пользователю без ADMIN закрывает /admin/* ответом 403. Остальные запросы идут в цепочку.
+     * Видео, фильтр URL и проверка сессии (3:18:41–3:22:50): https://www.youtube.com/watch?v=IStRiOTzFjc&t=11921s
+     */
     @Override
     public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain)
             throws IOException, ServletException {

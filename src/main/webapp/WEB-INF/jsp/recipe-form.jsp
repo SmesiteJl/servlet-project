@@ -6,6 +6,7 @@
      При ошибке сервлет передаёт назад введённые значения, чтобы не заполнять форму с нуля. --%>
 <site:layout title="${editing ? 'Редактировать рецепт' : 'Добавить рецепт'}">
     <h1>${editing ? 'Редактировать рецепт' : 'Добавить рецепт'}</h1>
+    <%-- Режим формы приходит из сервлета. Роль из сессии используется только для подписи и подсказки. --%>
     <c:if test="${!editing && !sessionScope.user.admin}">
         <p>Рецепт появится в каталоге после проверки администратором.</p>
     </c:if>
@@ -13,6 +14,7 @@
         <p class="error" role="alert"><c:out value="${error}"/></p>
     </c:if>
     <form method="post" action="${pageContext.request.contextPath}${editing ? '/admin/recipe' : '/recipe/new'}">
+        <%-- При редактировании id идёт в POST. Наличие ADMIN по-прежнему проверяет фильтр. --%>
         <c:if test="${editing}">
             <input type="hidden" name="id" value="${id}">
         </c:if>
@@ -29,6 +31,7 @@
                 </c:forEach>
             </select>
         </p>
+        <%-- Одинаковое имя product собирает id отмеченных продуктов. Сервис сверяет их со справочником. --%>
         <fieldset>
             <legend>Необходимые продукты</legend>
             <div class="products">
@@ -45,6 +48,7 @@
             <label for="instructions">Приготовление (укажите количество продуктов)</label>
             <textarea id="instructions" name="instructions" rows="7" maxlength="4000" required><c:out value="${instructions}"/></textarea>
         </p>
+        <%-- Кнопка описывает ожидаемый результат. Фактический статус выставляет RecipeService на сервере. --%>
         <button type="submit">${editing ? 'Сохранить изменения' : (sessionScope.user.admin ? 'Опубликовать' : 'Отправить на модерацию')}</button>
     </form>
 </site:layout>

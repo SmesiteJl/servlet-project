@@ -7,6 +7,7 @@
 <site:layout title="${adminPage ? 'Админка' : 'Мои рецепты'}">
     <h1>${adminPage ? 'Админка рецептов' : 'Мои рецепты'}</h1>
     <p><a href="${pageContext.request.contextPath}/recipe/new">Добавить рецепт</a></p>
+    <%-- Сервлет уже снял сообщение из сессии. В текущем JSP оно живёт только как атрибут запроса. --%>
     <c:if test="${not empty flash}">
         <p role="status"><c:out value="${flash}"/></p>
     </c:if>
@@ -26,6 +27,7 @@
                         Решение принял: <c:out value="${recipe.moderator}"/>.
                     </c:if>
                 </p>
+                <%-- Текст и состав ожидающего рецепта доступны здесь до публичной публикации. --%>
                 <details>
                     <summary>Текст рецепта и продукты</summary>
                     <ul>
@@ -36,6 +38,8 @@
                     <p class="instructions"><c:out value="${recipe.instructions}"/></p>
                 </details>
                 <p><a href="${pageContext.request.contextPath}/admin/recipe?id=${recipe.id}">Редактировать</a></p>
+                <%-- Одно поле id и разные значения action дают три команды на одном URL.
+                     Одобрение и отклонение показываются только для PENDING. --%>
                 <form method="post" action="${pageContext.request.contextPath}/admin/recipes">
                     <input type="hidden" name="id" value="${recipe.id}">
                     <c:if test="${recipe.pending}">

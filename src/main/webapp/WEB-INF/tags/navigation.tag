@@ -7,6 +7,8 @@
 <header>
     <nav aria-label="Основная навигация">
         <a href="${pageContext.request.contextPath}/recipes">Рецепты</a>
+        <%-- Выбор ссылок по пользователю в сессии и его роли из видео (3:24:48–3:27:44).
+             https://www.youtube.com/watch?v=IStRiOTzFjc&t=12288s --%>
         <c:choose>
             <c:when test="${empty sessionScope.user}">
                 <a href="${pageContext.request.contextPath}/login">Войти</a>
@@ -18,6 +20,7 @@
                 <c:if test="${sessionScope.user.admin}">
                     <a href="${pageContext.request.contextPath}/admin/recipes">Админка</a>
                 </c:if>
+                <%-- Выход меняет сессию, поэтому действие отправляется POST-формой. --%>
                 <form action="${pageContext.request.contextPath}/logout" method="post">
                     <button type="submit">Выйти</button>
                 </form>

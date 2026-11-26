@@ -5,6 +5,8 @@ const fridgeStatus = document.getElementById("fridge-status");
 const catalogHeading = document.getElementById("catalog-heading");
 const recipeRows = document.querySelectorAll("#recipe-list [data-recipe-id]");
 
+// Обработчик перехватывает обычный GET при включённом JavaScript. При выключенном
+// JavaScript браузер отправляет ту же форму самостоятельно, а сервер отдаёт JSP.
 fridgeForm.addEventListener("submit", async function (event) {
     event.preventDefault();
     const products = fridgeForm.querySelectorAll('input[name="product"]:checked');
@@ -20,9 +22,11 @@ fridgeForm.addEventListener("submit", async function (event) {
     }
 
     const submit = fridgeForm.querySelector("button");
+    // Пока запрос в полёте, кнопка не может запустить такой же запрос повторно.
     submit.disabled = true;
     fridgeStatus.textContent = "Подбираем рецепты…";
     try {
+        // По заголовку сервлет выбирает JSON вместо страницы. URL формы уже учитывает контекст WAR.
         const response = await fetch(fridgeForm.action + "?" + parameters.join("&"), {
             headers: { "X-Requested-With": "XMLHttpRequest" }
         });
@@ -33,6 +37,7 @@ fridgeForm.addEventListener("submit", async function (event) {
 
         const matches = await response.json();
         catalogHeading.textContent = "Можно приготовить";
+        // Названия и ссылки уже выведены с экранированием в JSP. Меняем видимость строк по id.
         for (const row of recipeRows) {
             row.hidden = !matches.includes(Number(row.dataset.recipeId));
         }
@@ -41,6 +46,7 @@ fridgeForm.addEventListener("submit", async function (event) {
     } catch (error) {
         fridgeStatus.textContent = "Сервер недоступен. Попробуйте ещё раз.";
     } finally {
+        // Повторная отправка становится доступна и после успеха, и после ошибки.
         submit.disabled = false;
     }
 });

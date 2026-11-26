@@ -29,6 +29,11 @@ public class JdbcRecipeRepository implements RecipeRepository {
     private final String moderate;
     private final String delete;
 
+    /**
+     * Читает общий SELECT и его фиксированные окончания для каталога, админки, автора и отдельной карточки.
+     * Также загружает SQL для вставки, обновления, продуктов, модерации и удаления. Значения формы будут связаны через JDBC-параметры.
+     * ДЗ №4, JDBC и маппинг: https://github.com/DeM0NChiCk/Java_505_26-27/blob/58da867f7cbd6920e8a040216b7965efb5d5813c/homework4/README.md#L66-L76
+     */
     public JdbcRecipeRepository(Database database) throws IOException {
         this.database = database;
         String select = Database.sql("recipe-select");
@@ -44,21 +49,37 @@ public class JdbcRecipeRepository implements RecipeRepository {
         delete = Database.sql("delete");
     }
 
+    /**
+     * Выбирает вариант SQL с условием PUBLISHED и передаёт его в общий метод чтения.
+     * ДЗ №4, JDBC и маппинг: https://github.com/DeM0NChiCk/Java_505_26-27/blob/58da867f7cbd6920e8a040216b7965efb5d5813c/homework4/README.md#L66-L76
+     */
     @Override
     public List<Recipe> findPublished() throws SQLException {
         return find(published, null);
     }
 
+    /**
+     * Выполняет выборку без фильтра по статусу для таблицы администратора.
+     * ДЗ №4, JDBC и маппинг: https://github.com/DeM0NChiCk/Java_505_26-27/blob/58da867f7cbd6920e8a040216b7965efb5d5813c/homework4/README.md#L66-L76
+     */
     @Override
     public List<Recipe> findAll() throws SQLException {
         return find(all, null);
     }
 
+    /**
+     * Передаёт id автора в параметр WHERE, чтобы получить только его рецепты.
+     * ДЗ №4, JDBC и маппинг: https://github.com/DeM0NChiCk/Java_505_26-27/blob/58da867f7cbd6920e8a040216b7965efb5d5813c/homework4/README.md#L66-L76
+     */
     @Override
     public List<Recipe> findByAuthor(int authorId) throws SQLException {
         return find(mine, authorId);
     }
 
+    /**
+     * Выполняет выборку с условием по id и возвращает единственную карточку либо null.
+     * Видео, карточка ресурса по id (2:27:04–2:27:39): https://www.youtube.com/watch?v=IStRiOTzFjc&t=8824s
+     */
     @Override
     public Recipe findById(int id) throws SQLException {
         List<Recipe> recipes = find(byId, id);
@@ -66,6 +87,11 @@ public class JdbcRecipeRepository implements RecipeRepository {
     }
 
     // JOIN даёт по строке на продукт. Собираем строки одного id в одну карточку.
+    /**
+     * Открывает соединение, при необходимости связывает числовой параметр и перебирает ResultSet.
+     * Запоминает карточки в LinkedHashMap, чтобы объединить строки одного рецепта и сохранить порядок SQL. NULL со стороны LEFT JOIN означает отсутствие продукта.
+     * ДЗ №4, JDBC и маппинг: https://github.com/DeM0NChiCk/Java_505_26-27/blob/58da867f7cbd6920e8a040216b7965efb5d5813c/homework4/README.md#L66-L76
+     */
     private List<Recipe> find(String sql, Integer parameter) throws SQLException {
         Map<Integer, Recipe> recipes = new LinkedHashMap<>();
         try (Connection connection = database.open();
@@ -94,6 +120,11 @@ public class JdbcRecipeRepository implements RecipeRepository {
     }
 
     // Сохраняем карточку и все продукты одной транзакцией. Ошибка любого INSERT откатывает всё.
+    /**
+     * Открывает транзакцию, вставляет рецепт, читает сгенерированный id и сохраняет строки связи с продуктами.
+     * В PUBLISHED автор-администратор записывается также модератором. Для PENDING модератор пока не назначен. После ошибки изменения откатываются.
+     * ДЗ №4, составная транзакция: https://github.com/DeM0NChiCk/Java_505_26-27/blob/58da867f7cbd6920e8a040216b7965efb5d5813c/homework4/README.md#L78-L86
+     */
     @Override
     public int create(String title, String instructions, int categoryId, int authorId, String status,
                       List<Integer> products) throws SQLException {
@@ -130,6 +161,11 @@ public class JdbcRecipeRepository implements RecipeRepository {
     }
 
     // При редактировании сначала обновляем рецепт, затем заменяем список его продуктов.
+    /**
+     * За одну транзакцию обновляет карточку, удаляет старые строки связи и добавляет текущий список.
+     * Если id не найден, возвращает false. При ошибке откат сохраняет предыдущую карточку и её список продуктов.
+     * ДЗ №4, составная транзакция: https://github.com/DeM0NChiCk/Java_505_26-27/blob/58da867f7cbd6920e8a040216b7965efb5d5813c/homework4/README.md#L78-L86
+     */
     @Override
     public boolean update(int id, String title, String instructions, int categoryId, List<Integer> products)
             throws SQLException {
@@ -158,6 +194,11 @@ public class JdbcRecipeRepository implements RecipeRepository {
         }
     }
 
+    /**
+     * Вставляет по одной паре recipe_id и product_id на уже открытом соединении.
+     * Вызывающий create или update завершает либо откатывает всю операцию вместе с этими вставками.
+     * ДЗ №4, составная транзакция: https://github.com/DeM0NChiCk/Java_505_26-27/blob/58da867f7cbd6920e8a040216b7965efb5d5813c/homework4/README.md#L78-L86
+     */
     private void saveProducts(Connection connection, int recipeId, List<Integer> products) throws SQLException {
         try (PreparedStatement statement = connection.prepareStatement(addProduct)) {
             for (int productId : products) {
@@ -168,6 +209,10 @@ public class JdbcRecipeRepository implements RecipeRepository {
         }
     }
 
+    /**
+     * Выполняет UPDATE статуса и модератора только для PENDING. Возвращает true, если изменилась одна строка.
+     * ДЗ №4, JDBC и маппинг: https://github.com/DeM0NChiCk/Java_505_26-27/blob/58da867f7cbd6920e8a040216b7965efb5d5813c/homework4/README.md#L66-L76
+     */
     @Override
     public boolean moderate(int id, int moderatorId, String status) throws SQLException {
         try (Connection connection = database.open();
@@ -180,6 +225,10 @@ public class JdbcRecipeRepository implements RecipeRepository {
         }
     }
 
+    /**
+     * Удаляет строку рецепта по параметру id. Внешний ключ с ON DELETE CASCADE очищает связи с продуктами.
+     * ДЗ №4, ограничения и связи: https://github.com/DeM0NChiCk/Java_505_26-27/blob/58da867f7cbd6920e8a040216b7965efb5d5813c/homework4/README.md#L40-L46
+     */
     @Override
     public boolean delete(int id) throws SQLException {
         try (Connection connection = database.open();

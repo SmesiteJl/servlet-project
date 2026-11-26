@@ -16,6 +16,11 @@ import java.util.Map;
 // Сервлет раскладывает данные по атрибутам и передаёт в JSP, как UserController в репозитории.
 // https://github.com/DeM0NChiCk/Java_505_26-27/blob/58da867f7cbd6920e8a040216b7965efb5d5813c/src/main/java/ru/itis/java_505_2627/UserController.java#L17-L27
 public class CatalogServlet extends HttpServlet {
+    /**
+     * Разделяет три сценария: каталог, карточка по id и подбор по холодильнику.
+     * Для каталога кладёт в запрос продукты и опубликованные рецепты. Для карточки проверяет статус и передаёт единственный рецепт в JSP.
+     * ДЗ №3, Servlet → JSP и redirect: https://github.com/DeM0NChiCk/Java_505_26-27/blob/58da867f7cbd6920e8a040216b7965efb5d5813c/homework3/README.md#L29-L38
+     */
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         RecipeService recipes = (RecipeService) getServletContext().getAttribute("recipes");
@@ -50,6 +55,11 @@ public class CatalogServlet extends HttpServlet {
 
     // ДЗ №3 показывает два формата ответа. Для fetch отправляем JSON, для обычной формы — JSP.
     // https://github.com/DeM0NChiCk/Java_505_26-27/blob/58da867f7cbd6920e8a040216b7965efb5d5813c/homework3/README.md#L82-L84
+    /**
+     * Проверяет заголовок X-Requested-With и вызывает сервис подбора.
+     * Для AJAX возвращает JSON-массив числовых id. Для обычного GET передаёт JSP отмеченные продукты, карту совпадений и сообщение результата.
+     * ДЗ №3, AJAX и JSON: https://github.com/DeM0NChiCk/Java_505_26-27/blob/58da867f7cbd6920e8a040216b7965efb5d5813c/homework3/README.md#L82-L84
+     */
     private void showMatches(HttpServletRequest req, HttpServletResponse resp, RecipeService recipes)
             throws SQLException, IOException, ServletException {
         boolean ajax = "XMLHttpRequest".equals(req.getHeader("X-Requested-With"));

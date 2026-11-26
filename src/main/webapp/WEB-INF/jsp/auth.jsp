@@ -6,12 +6,14 @@
      Подставляем только email. Пароль после ошибки пользователь вводит заново. --%>
 <site:layout title="${registration ? 'Регистрация' : 'Вход'}">
     <h1>${registration ? 'Регистрация' : 'Вход'}</h1>
+    <%-- После регистрации контроллер делает redirect на GET с отметкой registered. --%>
     <c:if test="${!registration && param.registered == '1'}">
         <p>Аккаунт создан. Теперь войдите.</p>
     </c:if>
     <c:if test="${not empty error}">
         <p class="error" role="alert"><c:out value="${error}"/></p>
     </c:if>
+    <%-- Признак registration задаёт контроллер из URL. hidden-поля с ролью или паролем здесь не нужны. --%>
     <form method="post" action="${pageContext.request.contextPath}${registration ? '/register' : '/login'}">
         <p>
             <label for="email">Email</label>

@@ -8,6 +8,7 @@
     <article>
         <h1><c:out value="${recipe.title}"/></h1>
         <p class="muted"><c:out value="${recipe.category}"/></p>
+        <%-- Контроллер передал готовый объект recipe. JSP только перебирает список, прочитанный из БД. --%>
         <h2>Необходимые продукты</h2>
         <ul>
             <c:forEach var="product" items="${recipe.products}">
@@ -15,6 +16,7 @@
             </c:forEach>
         </ul>
         <h2>Приготовление</h2>
+        <%-- c:out экранирует HTML автора. CSS white-space сохраняет переносы строк текста. --%>
         <p class="instructions"><c:out value="${recipe.instructions}"/></p>
     </article>
 </site:layout>

@@ -13,6 +13,10 @@ import java.sql.SQLException;
 // HTML-форма работает через POST. При успехе redirect, при ошибке forward на форму.
 // https://github.com/DeM0NChiCk/Java_505_26-27/blob/58da867f7cbd6920e8a040216b7965efb5d5813c/homework3/README.md#L94-L115
 public class AuthServlet extends HttpServlet {
+    /**
+     * Открывает форму входа или регистрации в зависимости от URL. Выход через GET запрещён ответом 405.
+     * ДЗ №3, Servlet → JSP и redirect: https://github.com/DeM0NChiCk/Java_505_26-27/blob/58da867f7cbd6920e8a040216b7965efb5d5813c/homework3/README.md#L29-L38
+     */
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         if ("/logout".equals(req.getServletPath())) {
@@ -22,6 +26,11 @@ public class AuthServlet extends HttpServlet {
         showForm(req, resp);
     }
 
+    /**
+     * При /logout инвалидирует сессию. При /register проверяет форму, создаёт аккаунт и перенаправляет на вход.
+     * При /login проверяет пароль и создаёт новую сессию с пользователем. Для ошибок формы возвращает 400 и HTTP forward, пароль в атрибуты JSP не записывает.
+     * ДЗ №3, вход, роли и сессия: https://github.com/DeM0NChiCk/Java_505_26-27/blob/58da867f7cbd6920e8a040216b7965efb5d5813c/homework3/README.md#L94-L106
+     */
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         if ("/logout".equals(req.getServletPath())) {
@@ -71,6 +80,10 @@ public class AuthServlet extends HttpServlet {
         }
     }
 
+    /**
+     * Передаёт auth.jsp признак регистрации, чтобы одна страница показала правильный заголовок, кнопку и адрес POST.
+     * ДЗ №3, Servlet → JSP и redirect: https://github.com/DeM0NChiCk/Java_505_26-27/blob/58da867f7cbd6920e8a040216b7965efb5d5813c/homework3/README.md#L29-L38
+     */
     private void showForm(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         req.setAttribute("registration", "/register".equals(req.getServletPath()));
         req.getRequestDispatcher("/WEB-INF/jsp/auth.jsp").forward(req, resp);

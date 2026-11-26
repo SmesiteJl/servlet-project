@@ -1,5 +1,6 @@
 /* Статический CSS в webapp показан в видео (37:44).
    https://www.youtube.com/watch?v=IStRiOTzFjc&t=2264s */
+/* Общая ширина сохраняет короткие строки. На узком экране остаются боковые отступы. */
 body {
     margin: 0 auto;
     padding: 0 1rem 2rem;
@@ -25,6 +26,7 @@ fieldset {
     margin: 0 0 0.75rem;
 }
 
+/* Каждая галочка остаётся рядом со своей подписью, ряд переносится целиком по продуктам. */
 .products label {
     display: inline-block;
     margin: 0.25rem 0.75rem 0.25rem 0;
@@ -34,6 +36,7 @@ input, select, textarea, button {
     font: inherit;
 }
 
+/* Текстовые поля и select заполняют доступную ширину. Чекбоксы сохраняют свои размеры. */
 input:not([type=checkbox]):not([type=hidden]), select, textarea {
     display: block;
     width: 100%;
@@ -53,6 +56,7 @@ input:not([type=checkbox]):not([type=hidden]), select, textarea {
     color: #555;
 }
 
+/* Сохраняем переносы строки автора, которые JSP вывел безопасным текстом. */
 .instructions {
     white-space: pre-wrap;
 }

@@ -18,6 +18,11 @@ import java.io.IOException;
 // Контекст хранит общие сервисы. Сессия хранит данные конкретного посетителя.
 @WebListener
 public class AppListener implements ServletContextListener {
+    /**
+     * При развёртывании создаёт объект подключения, JDBC-репозитории и сервисы, доступные сервлетам через контекст.
+     * Исключение при чтении настроек или загрузке драйвера прерывает инициализацию, чтобы сайт не стартовал с неполной настройкой.
+     * Видео, listener и общие сервисы в контексте (1:33:14–1:35:19): https://www.youtube.com/watch?v=IStRiOTzFjc&t=5594s
+     */
     @Override
     public void contextInitialized(ServletContextEvent event) {
         ServletContext context = event.getServletContext();

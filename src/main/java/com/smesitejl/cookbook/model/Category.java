@@ -6,11 +6,22 @@ public class Category {
     private final int id;
     private final String name;
 
+    /**
+     * Создаёт запись справочника из id и имени категории, прочитанных из БД.
+     * Видео, DAO и модели результата (2:26:16): https://www.youtube.com/watch?v=IStRiOTzFjc&t=8776s
+     */
     public Category(int id, String name) {
         this.id = id;
         this.name = name;
     }
 
+    /**
+     * Возвращает ключ категории, который будет отправлен из элемента select.
+     */
     public int getId() { return id; }
+    /**
+     * Возвращает текст категории, видимый в выпадающем списке.
+     * Учебный users.jsp, доступ к данным из EL и JSTL: https://github.com/DeM0NChiCk/Java_505_26-27/blob/58da867f7cbd6920e8a040216b7965efb5d5813c/src/main/webapp/users.jsp#L16-L28
+     */
     public String getName() { return name; }
 }

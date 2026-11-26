@@ -14,6 +14,11 @@ import java.sql.SQLException;
 // https://github.com/DeM0NChiCk/Java_505_26-27/blob/58da867f7cbd6920e8a040216b7965efb5d5813c/homework3/README.md#L94-L106
 // AccessFilter проверяет права до входа в оба обработчика.
 public class RecipeManagementServlet extends HttpServlet {
+    /**
+     * Для административного URL загружает все рецепты, для /my-recipes — записи текущего автора.
+     * Переносит одноразовое сообщение из сессии в запрос, удаляет его из сессии и открывает manage.jsp.
+     * ДЗ №3, вход, роли и сессия: https://github.com/DeM0NChiCk/Java_505_26-27/blob/58da867f7cbd6920e8a040216b7965efb5d5813c/homework3/README.md#L94-L106
+     */
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         RecipeService recipes = (RecipeService) getServletContext().getAttribute("recipes");
@@ -32,6 +37,11 @@ public class RecipeManagementServlet extends HttpServlet {
         }
     }
 
+    /**
+     * На административном URL читает id и действие кнопки, передаёт в сервис одобрение, отклонение или удаление.
+     * При успехе сохраняет сообщение в сессию и перенаправляет на GET. 409 означает, что ожидающий рецепт уже обработан другим запросом или удалён.
+     * ДЗ №3, Servlet → JSP и redirect: https://github.com/DeM0NChiCk/Java_505_26-27/blob/58da867f7cbd6920e8a040216b7965efb5d5813c/homework3/README.md#L29-L38
+     */
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         if (!"/admin/recipes".equals(req.getServletPath())) {

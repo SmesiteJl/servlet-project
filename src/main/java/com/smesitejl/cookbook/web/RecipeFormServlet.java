@@ -18,6 +18,10 @@ import java.util.Map;
 // Forward и redirect после POST взяты из ДЗ №3:
 // https://github.com/DeM0NChiCk/Java_505_26-27/blob/58da867f7cbd6920e8a040216b7965efb5d5813c/homework3/README.md#L29-L38
 public class RecipeFormServlet extends HttpServlet {
+    /**
+     * Открывает пустую форму нового рецепта. На защищённом адресе редактирования загружает карточку и выбранные ранее продукты.
+     * ДЗ №3, Servlet → JSP и redirect: https://github.com/DeM0NChiCk/Java_505_26-27/blob/58da867f7cbd6920e8a040216b7965efb5d5813c/homework3/README.md#L29-L38
+     */
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         RecipeService recipes = (RecipeService) getServletContext().getAttribute("recipes");
@@ -48,6 +52,11 @@ public class RecipeFormServlet extends HttpServlet {
         }
     }
 
+    /**
+     * Читает поля и передаёт их сервису. При ошибке возвращает форму с прежним вводом и сообщением.
+     * После успеха перенаправляет на GET: админа после создания — на публичную карточку, автора — к своим рецептам, после редактирования — в админку.
+     * ДЗ №3, Servlet → JSP и redirect: https://github.com/DeM0NChiCk/Java_505_26-27/blob/58da867f7cbd6920e8a040216b7965efb5d5813c/homework3/README.md#L29-L38
+     */
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         RecipeService recipes = (RecipeService) getServletContext().getAttribute("recipes");
@@ -107,6 +116,10 @@ public class RecipeFormServlet extends HttpServlet {
         }
     }
 
+    /**
+     * Подкладывает список продуктов, категорий и режим формы, затем выполняет forward на общий JSP-шаблон.
+     * ДЗ №3, Servlet → JSP и redirect: https://github.com/DeM0NChiCk/Java_505_26-27/blob/58da867f7cbd6920e8a040216b7965efb5d5813c/homework3/README.md#L29-L38
+     */
     private void showForm(HttpServletRequest req, HttpServletResponse resp, RecipeService recipes, boolean editing)
             throws SQLException, ServletException, IOException {
         req.setAttribute("editing", editing);

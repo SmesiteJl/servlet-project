@@ -6,5 +6,8 @@ import java.util.List;
 
 // Отдельный интерфейс доступа к справочнику по требованиям семестровой.
 public interface CategoryRepository {
+    /**
+     * Возвращает все записи справочника категорий в порядке, пригодном для формы.
+     */
     List<Category> findAll() throws SQLException;
 }

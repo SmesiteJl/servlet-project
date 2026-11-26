@@ -1,4 +1,7 @@
 # Пример конфигурации подключения. Скопируйте его в отдельный файл и укажите свои значения.
+# ДЗ №4, раздел 2.2: JDBC URL и реквизиты читаются из конфигурации.
+# https://github.com/DeM0NChiCk/Java_505_26-27/blob/58da867f7cbd6920e8a040216b7965efb5d5813c/homework4/README.md#L66-L71
+# Путь к заполненному файлу передайте Tomcat через -Dcookbook.config.
 db.url=jdbc:postgresql://localhost:5432/cookbook
 db.user=cookbook
 db.password=

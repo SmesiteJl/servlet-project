@@ -13,12 +13,21 @@ public class JdbcUserRepository implements UserRepository {
     private final String register;
     private final String login;
 
+    /**
+     * Запоминает настройки подключения и читает SQL регистрации и входа один раз при создании DAO.
+     * ДЗ №4, JDBC и маппинг: https://github.com/DeM0NChiCk/Java_505_26-27/blob/58da867f7cbd6920e8a040216b7965efb5d5813c/homework4/README.md#L66-L76
+     */
     public JdbcUserRepository(Database database) throws IOException {
         this.database = database;
         register = Database.sql("register");
         login = Database.sql("login");
     }
 
+    /**
+     * Подставляет email и пароль параметрами JDBC. PostgreSQL вычисляет MD5 и сохраняет только результат.
+     * Ограничение UNIQUE и код SQLSTATE 23505 позволяют сообщить, что такой email уже есть, даже при одновременных запросах.
+     * Видео, хеш пароля в SQL (2:57:08–2:57:49): https://www.youtube.com/watch?v=IStRiOTzFjc&t=10628s
+     */
     @Override
     public boolean create(String email, String password) throws SQLException {
         try (Connection connection = database.open();
@@ -36,6 +45,11 @@ public class JdbcUserRepository implements UserRepository {
         }
     }
 
+    /**
+     * Передаёт email и пароль как два параметра SELECT. Условие WHERE сравнивает хеш введённого пароля с хешем из таблицы.
+     * При совпадении создаёт User без пароля или хеша, при отсутствии строки возвращает null.
+     * Видео, хеш пароля в SQL (2:57:08–2:57:49): https://www.youtube.com/watch?v=IStRiOTzFjc&t=10628s
+     */
     @Override
     public User findByCredentials(String email, String password) throws SQLException {
         try (Connection connection = database.open();

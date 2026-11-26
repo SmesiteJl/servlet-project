@@ -20,6 +20,9 @@
         <servlet-name>recipe-management</servlet-name>
         <servlet-class>com.smesitejl.cookbook.web.RecipeManagementServlet</servlet-class>
     </servlet>
+    <!-- Несколько URL могут вести к одному сервлету. Он различает их через getServletPath().
+         Пустой шаблон отдаёт каталог на корне контекста, а статические файлы обслуживает Tomcat.
+         Маршруты и отдача CSS в видео (26:46–27:42): https://www.youtube.com/watch?v=IStRiOTzFjc&amp;t=1606s -->
     <servlet-mapping>
         <servlet-name>catalog</servlet-name>
         <url-pattern></url-pattern>
